@@ -1,0 +1,1 @@
+export async function onRequestPost({request}){if(request.headers.get('Origin')!==new URL(request.url).origin)return new Response('Origin tidak dibenarkan.',{status:403});return new Response('{"ok":true}',{headers:{'Content-Type':'application/json','Set-Cookie':'sid=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0'}})}

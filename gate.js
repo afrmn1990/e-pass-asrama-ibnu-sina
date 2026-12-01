@@ -1,0 +1,2 @@
+import {json,auth} from './_lib.js';
+export async function onRequestGet({request,env}){const a=await auth(request,env,['warden','admin']);if(a.error)return a.error;const q=await env.DB.prepare("SELECT r.*,u.display_name student_name,(SELECT action FROM movement_logs m WHERE m.request_id=r.id ORDER BY recorded_at DESC LIMIT 1) last_action FROM outing_requests r JOIN users u ON u.id=r.student_id WHERE r.status='approved' ORDER BY r.leave_at LIMIT 300").all();return json({requests:q.results||[]})}
